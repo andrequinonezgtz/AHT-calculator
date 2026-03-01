@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AHT OCR Tool</title>
+</head>
+<body>
+
+    <h2>Upload Call Log Image</h2>
+
+    <input type="file" id="imageInput" />
+    <button onclick="uploadImage()">Calculate AHT</button>
+
+    <h3 id="result"></h3>
+
+<script>
+
+async function uploadImage() {
+    const fileInput = document.getElementById("imageInput");
+    const file = fileInput.files[0];
+
+    if (!file) {
+        alert("Please select an image first.");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const response = await fetch("/upload", {
+        method: "POST",
+        body: formData
+    });
+
+    const data = await response.json();
+
+    document.getElementById("result").innerText =
+        "Average Handle Time: " + data.average_minutes + " minutes";
+}
+
+</script>
+
+</body>
+</html>
+
